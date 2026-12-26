@@ -1,0 +1,27 @@
+# The soundtrack after the intro: the Amiga module "Global Trash 3 v2" in the
+# order the demo plays it, 1:1 - its player's private table at $C63250, 254
+# positions.  Numbers are the module's patterns.  The conversion (data/cpc)
+# has 44 of the 63 used; tools/hwmod.py rebuilds the other 19 note by note
+# from the converted ones.  From "vector ice" on it is the tune as delivered.
+# One change on purpose: in "stars" the Amiga plays 11 11 12; 11 is one held
+# note, struck twice it sounds stuck.  Here 10 leads into it, as everywhere else.
+# Syntax: N, N-M, NxTIMES; 52/54 = 52's tune with 54's drums, 29/- = no drums.
+
+credits:          46 47x3 50
+zoom logos:       48x3 49
+shade bobs:       2 4x2 1x3 3
+glenz + splines:  7x4 5x2 19 28 20 21 20 22 23 24 25 26
+toilet:           5x2 9x4 29x4 30 6x4
+twist scroller:   10 11 12 13 14 15 16 17 18 8x3 7
+torus:            0x4 33x3 32
+spraying cube:    31x4 27x2 40 45x3 41x4
+motion blur:      42x4 43x2 44x6 39
+stars:            6x4 10 11 12 13 14 15 16 17 18
+checker valley:   34x4 35 36 35 36
+hand + ice:       37 38 37 38 37 38 37 38x3 39
+vector ice:       7x4 52x4 53x4 54x4 39
+light cubes:      37 38 37 38 37 38 37 55 31x4
+space:            56x4 57x2 58x2 57x2 58x4 33x3 32 31x2
+castle:           31x2 27x2 40 45 29
+big logo:         29 30 20 21 20 22 23 24 25 6x4 39 0x2
+end credits:      0x2 59x4 60x4 61x4 62x2 63x4 44x4 41x4 42x4 0x2 6x4 10 11 12 13 14 15 16 17 18 7x8

@@ -1,0 +1,14 @@
+build/
+cache/
+.venv/
+tools/emu/
+tools/prefix/
+tools/sjasmplus
+__pycache__/
+*.pyc
+# never the original's graphics, music or disks
+data/*
+!data/README.md
+*.adf
+*.xpr
+*.cpr
