@@ -43,6 +43,7 @@ check() {
 
 check "[paths] no absolute machine paths" "[paths]" $PY tools/check_paths.py
 check "[unzxp] the LZ decoder = the packer" "[unzxp]" $PY tools/test_unzxp.py
+check "[asmdocs] a page for every source, every routine in it" "[asmdocs]" $PY tools/check_asmdocs.py
 check "every Python tool compiles" "" $PY -m compileall -q tools
 if [ "$FAIL" -eq 0 ]; then say "== done: ALL GREEN =="; else say "== done: FAILURES PRESENT =="; fi
 exit $FAIL

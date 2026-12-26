@@ -4,7 +4,7 @@ Buffer 0 always holds the picture moved by 4 q pixels, buffer 1 by 4 q + 2: so e
 step: the bytes that differ from their neighbour.  They are written by code made here, a piece for every column of bytes, from the middle outwards; a step begins
 at the light and ends (a RET put there) where the column has left the screen.  HL walks down a column, a bit of H at a time through the 8 lines, + BC = 80 to the
 next row.  IXL: q.  D, E, A: values, reloaded where that pays.
-What the picture loses for it: four shades that hardly differ from another (NEAR)."""
+What the picture loses for it: five shades that hardly differ from another (NEAR)."""
 import collections
 import functools
 

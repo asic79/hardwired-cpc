@@ -391,7 +391,7 @@ iw_6:   ld    hl,(I_NXT)
         ld    (I_NXT),hl
         ret
 
-; the field's bytes to 0: 5 x 240 bytes of each of the 8 lines, 12 steps
+; the field's bytes to 0: 10 x 120 bytes of each of the 8 lines, two steps a call
 I_CLRN  equ   10
 i_clr:  ld    b,a
         ld    a,120

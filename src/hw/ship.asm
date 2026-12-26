@@ -32,7 +32,7 @@ SH_NXT  equ   0x9FF0              ; when the shape that waits is to come
 SH_ST   equ   0x9FF2              ; the man's next picture: when it is to come
 SH_AP   equ   0x9FF4
 SH_W    equ   0x9FF6              ; frames from this shape, picture to the next
-SH_DR   equ   0x9FFD              ; the doors: 1 the next shape shown is theirs, 2 they are on
+SH_DR   equ   0x9FFD              ; the doors: 2 they are on
 SH_RDY  equ   0x9FF8              ; a shape waits
 SH_LAT  equ   0x9FF9              ; frames the latest shape was late
 SH_SR   equ   0x9FFA              ; a picture of the man waits

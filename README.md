@@ -7,7 +7,8 @@ demo on a 4 MHz Z80, from one cartridge of 1.5 MB.  Published for learning.
 **Start with [docs/WRITEUP.md](docs/WRITEUP.md)**: each effect, why it is hard on
 this machine, what was tried and what worked.  Numbers and addresses are in
 [docs/DETAILS.md](docs/DETAILS.md), the hardware's behaviour in
-[docs/CPC-PLUS-NOTES.md](docs/CPC-PLUS-NOTES.md).
+[docs/CPC-PLUS-NOTES.md](docs/CPC-PLUS-NOTES.md),
+a page for every assembly source in [docs/asm/](docs/asm/README.md).
 
 ## This does not build the demo
 

@@ -1,6 +1,6 @@
 ; Z80 instruction timing by counting.
 ; For each sequence: from HALT, a raster interrupt at line 50 starts a loop
-; [the sequence x 8, INC DE, LD A,(STOP), OR A, JR Z] that runs until the raster
+; [the sequence x 8, INC DE, LD A,(STOP), OR A, JP Z] that runs until the raster
 ; interrupt at line 250 sets STOP - 200 lines = 12,800 us.  The iteration counts
 ; are shown as 10 rows of 16 squares (bit 15 left; lit = 1).  Documented CPC
 ; times (us) and the expected counts:

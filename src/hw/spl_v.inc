@@ -4,7 +4,7 @@ S_V     equ   0x97C0
 S_ENDS  equ   S_V                 ; screen 0, 1: its notes' ends (steep, flat)
 S_TS    equ   S_V + 8             ; the notes being written
 S_TF    equ   S_V + 10
-S_DRAW  equ   S_V + 12            ; 1: the bank is in, the ROMs are out
+S_DRAW  equ   S_V + 12            ; the RAM configuration at 0x4000 (spl.asm: S_CFG)
 S_CNT   equ   S_V + 13            ; frames until the next picture is due
 S_RDY   equ   S_V + 14            ; 1: it is drawn
 S_NEXT  equ   S_V + 15            ; its frames, three inks

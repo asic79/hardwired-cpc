@@ -1,6 +1,6 @@
 ; main.asm - Hardwired for the CPC Plus / GX4000 with 128 KB: the kernel, cart
 ; page 0 of each 512K block (so the CPU always finds it at 0x0000).
-; So far: the soundtrack, the cinematic intro, every 50 Hz frame of it, in
+; In this page: the soundtrack, the cinematic intro, every 50 Hz frame of it, in
 ; mode 0 with the Amiga's own 16 colours, the credits (credits.inc) and the
 ; zooming logos + the wire box (zoom.asm) and the shade bobs (bobs.asm), overlays.
 ; Build: ./build_hw.sh

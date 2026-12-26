@@ -15,6 +15,7 @@ overview is `README.md`.
 
 | File | What it is |
 |---|---|
+| `tools/check_asmdocs.py` | [asmdocs]: docs/asm/ against the assembly sources: every file has its page, every routine that is called is described, every name in a page exists. |
 | `tools/check_paths.py` | [paths]: the project must work wherever it lives - no tool, script, source or config may name an absolute location of this machine (a home directory, /opt, /mnt, /media). |
 | `tools/hwblur.py` | [hwblur]: Hardwired's motion-blur vectors: the numbers for src/hw/blur.asm, and a model of its pictures. |
 | `tools/hwbobs.py` | [hwbobs]: Hardwired's shade bobs and their text (data/bobs/bobs.xz, by tools/amiga/bobs_frames.py) -> build/bobs_c.bin (the discs' code), bobs_t.bin (tables, script), bobs_n.inc for src/hw/bobs.asm. |

@@ -249,7 +249,7 @@ Tests: [hwstars] the model against the original's formulas, [hwstarsz] every pic
 The chequered valley (Amiga 17535-20340), so far: it rises, 32 metal balls bounce about.  `tools/hwvalley.py` -> `src/hw/valley.asm`,
 page 75 (11.5 KB).  The picture: mode 1, 4 inks, its front edge and pillars dithered, 108 lines at 0x4580, 3.0 KB; it rises by a
 screen split that goes up a line a frame + the vertical soft scroll (`stars.asm`: x_val), nothing is redrawn; `stars.asm` puts its rows there in
-what C's pictures leave.  The balls: 50 Hz, moved live (additions; 398 bounces from the original's memory), all on the 16 sprites, one to four
+what C's pictures leave.  The balls: 50 Hz, moved live (additions; 398 bounces from the original's memory), all on the 16 sprites, one to five
 a sprite: who shares one is reckoned by the tool (balls that stay together longest; 98 % within 2 pixels), a new picture is made in RAM
 and copied after line 255.  8 steps ahead, never fewer than 3 in konCePCja.
 
@@ -288,7 +288,7 @@ Tests: [hwcubez] every shape in the z80 module; [hwcubes] screenshots, the borde
 
 The light cubes (Amiga 23055-25035): `tools/hwlight.py` -> `src/hw/light.asm` + `cubedraw.inc` (LIGHT), pages 79, 80.  Corners and the ball's way are
 fitted to the recording (`data/light/light.xz`, `tools/amiga/light_data.py`).  490 shapes drawn live, mode 0, 2 x 2 pixels, about 14 a second; the edges
-come from the cart as bands (a run of lines, its edges in order), unpacked a record at a time; the faces' colours change with the light, every frame.
+come from the cart as bands (a run of lines, its edges in order), unpacked a record at a time; the faces' colours change with the light, with every new shape.
 The ball is 1 sprite at 50 Hz.  Where it is partly behind a cube (hwlight.py BEHIND) sprite 4 shows the rest of it, 13 rows a frame from the path's data
 (l_cut), cut along the cubes as we draw them.  The scene drifts up to 27 pixels where a cube, or the ball beside the small one (LEFT), would leave the window.
 The ball keeps its true place but for the last 22 pixels at the window's sides (moved inwards it came out of the small cube's face).

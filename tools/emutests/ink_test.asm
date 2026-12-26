@@ -1,6 +1,6 @@
 ; mid-frame ink test (no soft scroll).
 ; Mode 1: every char row's first line white, the other lines 8-px stripes
-; (blue 0xFF / green 0x0F).  &6804 = h-scroll 4, v-scroll 3.  A raster
+; (blue 0xFF / green 0x0F).  &6804 = 0.  A raster
 ; interrupt at line 100 writes pen 3 (blue) -> red at once (mid-line).
         org 0x0000
         di

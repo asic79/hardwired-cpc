@@ -1,6 +1,6 @@
 ; what glzcalc.asm, glzdraw.asm and glenz.asm share
 G_XY    equ   0x9700              ; 26 corners: x (pixels from the box's left), y (cells + 16)
-G_EV    equ   0x9740              ; 72 edges: pen bits, 8 = outline, 0x10 = its direction
+G_EV    equ   0x9740              ; 72 edges: pen bits, 1 = outline, 4 = its direction
 G_V     equ   0x9790
 G_N     equ   G_V + 0             ; the picture's time: frames from the object's start
 G_SEG   equ   G_V + 2             ; the shape it turns into (its record)
