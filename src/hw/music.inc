@@ -57,7 +57,8 @@ mus_next:
         ld    a,(hl)
         inc   a
         jr    nz,mn_1
-        ld    hl,order + 5        ; the end: from the top
+        ld    hl,order + 5        ; the end: from the top. NOT with this order: its byte after the 0xFF is 1, the first pattern
+                                  ; would be in the other bank (hwmusic.py's plan()); end.asm stops the machine before that
 mn_1:   ld    a,(hl)
         ld    (M_LEFT),a
         inc   hl

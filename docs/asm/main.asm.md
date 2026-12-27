@@ -8,14 +8,14 @@ The program at 0x0000 in cart pages 0, 32 and 64. It starts the machine, runs th
 
 **A frame of the intro.** `frame` sets the raster interrupt to line 223 (`L_FRAME`), just below the 200-line picture, and halts. Interrupts are off for the rest of the frame. The order is fixed:
 
-1. `show_head`: inks, screen address, sprites, mode - what the next picture needs, while nothing is shown.
-2. `mus_go`: start the sound lists that were built in the last frame.
+1. `mus_go`: start the sound lists that were built in the last frame.
+2. `show_head`: inks, screen address, sprites, mode - what the next picture needs, while nothing is shown.
 3. `mus_build`: build the lists for the next frame.
 4. `show_runs`: send the picture bytes that change.
 5. `up_step`, only when the intro's sound is over (`I_LEFT` = 0): unpack a little of the next music pattern.
 6. Count `FRAME`. When `I_LEFT` is 0, jump to `cred_start`, which never returns.
 
-The sound comes early because the DMA runs by itself: a varying start is heard as scratches.
+The sound comes first because the DMA runs by itself: a varying start is heard as clicks. `show_head` takes 384 NOPs longer when it copies new colours; when it came first, one start in five was 1 to 7 lines late.
 
 **The kernel in three copies.** The cartridge has 96 pages in three blocks of 32, and only one block is mapped at a time. The CPU's code must be there in each of them, so the same 16 KB is stored as pages 0, 32 and 64. `map_page` can then switch blocks from inside the kernel: the next instruction is the same byte in the new block. Only the unused part, from 0x2500 to 0x3D00, differs: each copy has other drum data there.
 

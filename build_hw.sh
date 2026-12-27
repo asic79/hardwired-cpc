@@ -30,7 +30,7 @@ bank glzcalc --raw=build/glzcalc.bin; bank glzdraw
 [ -n "$FAST" ] || { $PY tools/hwglenz.py pack; $PY tools/hwelastic.py; $PY tools/hwbubbles.py; $PY tools/hwtoilet.py; $PY tools/hwtorus.py; $PY tools/hwtwist.py; $PY tools/hwcube.py; $PY tools/hwblur.py; $PY tools/hwvalley.py; $PY tools/hwdots.py; $PY tools/hwhand.py; $PY tools/hwice.py; $PY tools/hwcubes.py; $PY tools/hwlight.py; $PY tools/hwship.py; $PY tools/hwlogo.py; $PY tools/hwend.py; $PY tools/hwstars.py; }
 # the later parts' code, for the kernel whose symbols are in $1: build/$2 = it + the data
 overlay() {
-    grep -E '^(ASIC_|GA_|RMR2_|R_CUR|C_ON|C_CLR|rm_set|crtc|cr_clr|next_f|mus_go|mus_build|up_start|up_step|up_gam|up_bit|map_page|bank_in|bank_out|U_PH|U_PAGE|U_BANK)[A-Z0-9_]*: EQU' $1 >build/kern.inc
+    grep -E '^(ASIC_|GA_|RMR2_|R_CUR|M_P[0-2]|C_ON|C_CLR|rm_set|crtc|cr_clr|next_f|mus_go|mus_build|up_start|up_step|up_gam|up_bit|map_page|bank_in|bank_out|U_PH|U_PAGE|U_BANK)[A-Z0-9_]*: EQU' $1 >build/kern.inc
     for o in zoom bobs spl glenz elastic bubbles toilet twist torus cube blur stars valley dots ice cubes light ship logo end; do
         "$SJ" --nologo -Isrc -Isrc/hw -Ibuild --raw=build/${o}_o.bin --sym=build/${o}_o.sym src/hw/$o.asm >build/${o}_o.txt 2>&1 ||
             { grep error build/${o}_o.txt; exit 1; }

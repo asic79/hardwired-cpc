@@ -321,7 +321,7 @@ shared, and no ink ever changes.
 Each text comes apart line by line into the next.  It is the twist scroller's
 loop again: 112 lines, each with an address and a scroll of its own.  The original
 ends on black; this version leaves THE END on the screen, in the letters of its
-title.
+title, fades the music after 12 seconds and stops.
 
 ## 6. Recurring techniques
 

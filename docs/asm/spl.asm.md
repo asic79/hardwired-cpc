@@ -8,7 +8,7 @@ A picture takes two or three frames. So the music cannot wait for the main progr
 
 **The main program** (`s_l`), a record at a time: note the picture's length and inks, write text if there is some, copy the record to `S_REC`, bring in the bank with the drawing code, take both ROMs out, draw with `s_pic` into the hidden screen, put everything back, set `S_RDY`. Then it halts until the interrupt has cleared `S_RDY`, and changes to the other screen.
 
-**The frame interrupt** `s_fr` is hooked into the bobs' `b_int` through `bi_hk`. It counts `S_CNT` down. When a picture is due and ready, it shows it: new inks into `B_F`, the new screen into the first split. The picture's length is *added* to the counter, which may be below zero, so a late picture is made up for by the next ones and the time stays the original's. Then it sets up the kernel's paging, enables interrupts, does the music, and puts back what the drawing had paged in.
+**The frame interrupt** `s_fr` is hooked into the bobs' `b_int` through `bi_hk`. First it brings the ROMs back and starts the music's lists (`mus_go`), so that they start at the same line in every frame. Then it counts `S_CNT` down. When a picture is due and ready, it shows it: new inks into `B_F`, the new screen into the first split. The picture's length is *added* to the counter, which may be below zero, so a late picture is made up for by the next ones and the time stays the original's. Then it takes the RAM bank out, enables interrupts, builds the next lists (`mus_build`), and puts back what the drawing had paged in.
 
 **IM 2.** With the lower ROM out, 0x0038 is screen memory. The vector table at 0x9000 is 257 times the byte 0x91, so any vector leads to 0x9191. That is `SPL_ORG`, the entry `s_int`.
 
@@ -61,7 +61,8 @@ The script, a record a picture:
 ## Interrupts and timing
 
 - `s_int` takes as long as the kernel's way to `b_int` (the NOPs of `INTPAD`), so that the rules' colours change at the same place in the line.
-- `s_fr` enables interrupts before the music. The raster events at lines 1 and 20 of the next frame may come while it still runs; `b_int` handles them on the same stack.
+- `mus_go` is in the lower ROM, and the drawing takes the ROMs out (`S_ROMS`). `s_fr` must switch them in before the call.
+- `s_fr` enables interrupts before `mus_build`. The raster events at lines 1 and 20 of the next frame may come while it still runs; `b_int` handles them on the same stack.
 - `s_fr` pushes DE, IX, IY, the second register set and AF' on the interrupted program's stack. While drawing, that is the area below the notes; 80 bytes are kept free there.
 - Before the music it sets `B_ROM` = 0 and mode byte `GA_ROMS`, and calls `bank_out`: the music needs both ROMs and no bank. Afterwards it puts back `S_PAGE`, `S_CFG` and `S_ROMS`, in this order.
 - A picture that is due but not ready is counted once in `S_LATE`.

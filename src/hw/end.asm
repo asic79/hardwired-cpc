@@ -43,6 +43,7 @@ E_R     equ   E_NR + 5            ; as it is: the same five
 E_C0    equ   E_R + 5             ; inks 0 - 3
 E_CT    equ   E_C0 + 8            ; the text's
 E_MD    equ   E_CT + 6            ; the pictures' mode
+E_NUL   equ   E_VAR + 0xE0        ; 32 x 0
 
         org   END_ORG
         ld    sp,0x9DFE
@@ -85,28 +86,15 @@ eg_2:   halt
 ; ---- all empty; the texts, the ways
         ld    a,0xC0
         call  s_cfg
-        ld    hl,0x4000           ; the black page: only its first 6 rows are ever seen
-eg_13:  xor   a
-        ld    b,240
-eg_14:  ld    (hl),a
-        inc   hl
-        ld    (hl),a
-        inc   hl
-        djnz  eg_14
-        ld    l,a
-        ld    a,h
-        and   0xF8
-        add   a,8
-        ld    h,a
-        cp    0x80
-        jr    nz,eg_13
+        ld    h,0x40              ; the black page
+        call  e_clr
         ld    a,0xC0
         ld    (E_H),a
         ld    h,a
         call  e_clr
         xor   a
         call  e_text
-        ld    hl,e_nul
+        ld    hl,E_NUL
         ld    (E_PN),hl
         ld    hl,e_pgs
         ld    (E_PP),hl
@@ -292,7 +280,7 @@ eg_12:  push  bc
         ld    b,45
         ld    iy,en_sub
         call  e_steps
-; ---- THE END in the title's letters, mode 1; the music goes on
+; ---- THE END in the title's letters, mode 1; the music goes on for 12 seconds, fades, and that is all
         ld    a,1                 ; (all is black)
         ld    (E_MD),a
         ld    a,(E_H)
@@ -317,8 +305,91 @@ eg_15:  push  bc
         ld    (E_NXT),hl
         pop   bc
         djnz  eg_15
+; The lists for the next frame are complete when the main program goes on: every volume in them less C, 0-17.  A volume
+; is only in a list when it changes: the last ones of A and C (IXL, IXH) are written again, by the drums' last two words.
+; It must end: the music's order does not loop (hwmusic.py's plan(): its first pattern would be in the other bank).
 e_end:  halt
+        ld    hl,(G_T)
+        ld    a,l
+        cp    iyl
+        jr    z,e_end             ; once a frame
+        ld    iyl,a
+        ld    de,0x10000 - END_TF
+        add   hl,de
+        ld    c,0
+        jr    nc,ed_1             ; not yet
+        ld    a,l
+        rrca
+        rrca
+        rrca
+        and   31
+        ld    c,a
+        cp    18
+        jr    z,ed_off            ; all is 0 for 8 frames
+ed_1:   ld    hl,(M_P0)
+        ld    d,ixl
+        call  ed_v
+        ld    ixl,d
+        ld    hl,(M_P2)
+        ld    d,ixh
+        call  ed_v
+        ld    ixh,d
+        ld    a,c
+        or    a
+        jr    z,e_end
+        ld    hl,(M_P1)           ; the drums: 312 volumes
+        ld    b,156
+ed_2:   DUP   2
+        ld    a,(hl)
+        sub   c
+        jr    nc,$ + 3
+        xor   a
+        ld    (hl),a
+        inc   hl
+        inc   hl
+        EDUP
+        djnz  ed_2
+        ld    b,8
+        ld    a,ixl
+        call  ed_w
+        ld    b,10
+        ld    a,ixh
+        call  ed_w
         jr    e_end
+ed_off: di
+        ld    bc,GA_PORT + RMR2_P0_ASIC
+        out   (c),c
+        xor   a
+        ld    (ASIC_DCSR),a       ; no more lists; the picture needs no interrupt
+        halt
+; the word before HL: register B = A - C
+ed_w:   dec   hl
+        ld    (hl),b
+        dec   hl
+        sub   c
+        jr    nc,$ + 3
+        xor   a
+        ld    (hl),a
+        ret
+; the list at HL: its volumes less C; D = the last one as it was
+ed_v:   ld    e,(hl)
+        inc   hl
+        ld    a,(hl)
+        cp    0x40                ; STOP
+        ret   z
+        and   0xFD                ; R8, R10
+        cp    8
+        jr    nz,ed_3
+        ld    d,e
+        ld    a,e
+        dec   hl
+        sub   c
+        jr    nc,$ + 3
+        xor   a
+        ld    (hl),a
+        inc   hl
+ed_3:   inc   hl
+        jr    ed_v
 
 ; ---- B frames of inks HL, in each one of the three levels a step on (IX: which, + 3: the step)
 e_steps: push bc
@@ -387,7 +458,7 @@ es_1:   halt
 e_clr:  ld    l,0
         xor   a
         ld    b,64
-ec_1:   DUP   16
+ec_1:   DUP   4
         ld    (hl),a
         inc   l
         EDUP
@@ -1122,7 +1193,6 @@ ev_md:  push  hl
         assert $ <= E_VAR
         ent
 e_cde:
-e_nul:  ds    32
         include "end_t.inc"
         assert $ <= END_D
         display "end.asm: ",/D,$ - END_ORG," bytes, ",/D,END_D - $," free"

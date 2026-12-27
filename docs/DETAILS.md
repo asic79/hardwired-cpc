@@ -322,5 +322,6 @@ The end credits (Amiga 30951-33936): `tools/hwend.py` -> `src/hw/end.asm`, `data
 pattern; 16 pictures of 160 pixels in mode 0 over the text in mode 1; two pages in turns.  A text comes apart into the next one: 112 lines with their own
 split address and soft scroll (twist.asm's loop), 20 frames.  THE END; HARDWIRED is the intro's picture out of its pages (hwshow.py again():
 build/show_hw.json).  After it, where the original stays black, THE END in the
-letters of the intro's title (hwend.py final(), mode 1) comes and stays; the music goes on and then starts over.
+letters of the intro's title (hwend.py final(), mode 1) comes and stays; the music goes on for 12 seconds, fades (e_end), and the machine halts.  It must not loop: the order's
+first pattern would be in the other bank (hwmusic.py plan(), the byte after the 0xFF).
 Tests: [hwendz] ways, tables, texts in the z80 module; [hwend] screenshots, every pixel.

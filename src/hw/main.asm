@@ -95,8 +95,8 @@ frame:  ld    a,L_FRAME
         ei
         halt
         di
+        call  mus_go              ; first of all: at the same line in every frame (show_head's time varies)
         call  show_head
-        call  mus_go
         call  mus_build
         call  show_runs
         ld    hl,(I_LEFT)         ; after the intro: the next pattern

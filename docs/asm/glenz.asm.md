@@ -46,7 +46,7 @@ Variables of this file (addresses in `glz_v.inc`): `G_T` the frame number the to
 | `g_copy` | HL = source, C = first line, B = lines | HL behind the data | copies lines of 80 bytes to the hidden screen with unrolled `LDI` |
 | `g_int` | - | - | 10 bytes, never run here: copied into `s_int` behind its PUSH AF. Saves SP, sets `G_XSTK`, jumps to `b_int` |
 | `g_out` | SP anywhere | returns from the interrupt | common exit: sets `G_DIRTY`, takes SP back, POP AF, EI, RET |
-| `g_fr` | BC, HL on the stack, ASIC page in | - | line 255: counts time, changes the picture and the title's ink, then music with interrupts on |
+| `g_fr` | BC, HL on the stack, ASIC page in | - | line 255: ROMs in, starts the music's lists; counts time, changes the picture and the title's ink; then builds the next lists with interrupts on |
 | `gr_flip` | `S_SCR` | A; `S_RDY` = 0 | shows screen `S_SCR` from now on (split address, and `bi_sh` for later frames) |
 
 ## Interrupts and timing

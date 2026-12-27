@@ -39,7 +39,7 @@ ROM: `nib_hi`, `nib_lo`, `digi_t` and `order` are in [main.asm](main.asm.md); `z
 
 | Byte | What |
 |---|---|
-| 0 | frames; 0xFF = the end, back to the first entry (`order` + 5) |
+| 0 | frames; 0xFF = the end, back to the first entry (`order` + 5); see below |
 | 1 | the bank its records are in: 0xC4-0xC7, bits 3-5 = where in the bank, in steps of 2 KB |
 | 2 | the job that runs meanwhile: cart page, 0 = none |
 | 3-4 | the job's address |
@@ -104,6 +104,7 @@ Every step is 12 bytes long. For fewer than 156 bytes `digi` enters the chain la
 ## Interrupts and timing
 
 - `mus_go` must run at the same raster line in every frame. The DMA goes on by itself, so a late start is heard. `tools/emuharness/hw_frame.py` measures that line.
+- The byte after the final 0xFF is 0 if the order can loop, 1 if its first pattern would be in the other bank. The player does not look at it. The demo's order has a 1: a loop would read the wrong bank and crash, so [end.asm](end.asm.md) fades the music and stops the machine about 57 seconds before.
 - `mus_build` has the rest of the frame, but must be finished before the next `mus_go`.
 - `tools/hwmusic.py` counts about 100 NOPs for a piece. A frame has at most 4 pieces, and only 1 in the parts with no time to spare (`TIGHT`).
 - `mus_build` may be interrupted: it changes the paging only through `bank_in` and `bank_out`, which keep `R_CUR` right.

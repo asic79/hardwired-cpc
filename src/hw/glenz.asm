@@ -288,6 +288,13 @@ g_fr:   pop   hl
         exx
         ex    af,af'
         push  af
+        xor   a                   ; the kernel's world: both ROMs (mus_go is in one), no bank (gr_go)
+        ld    (B_ROM),a
+        ld    a,GA_ROMS
+        ld    (B_MODE),a
+        ld    bc,GA_PORT
+        out   (c),a
+        call  mus_go              ; first of all: at the same line in every frame
         ld    hl,(G_T)
         inc   hl
         ld    (G_T),hl
@@ -338,15 +345,8 @@ gr_ink: add   a,a
 gr_obj: ld    a,(S_RDY)
         or    a
         call  nz,gr_flip
-gr_go:  xor   a                   ; the kernel's world: both ROMs, no bank
-        ld    (B_ROM),a
-        ld    a,GA_ROMS
-        ld    (B_MODE),a
-        ld    bc,GA_PORT
-        out   (c),a
-        call  bank_out
+gr_go:  call  bank_out
         ei
-        call  mus_go
         call  mus_build
         call  up_step
         call  next_f

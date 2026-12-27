@@ -49,7 +49,7 @@ The lists and the notes of `elarows.inc` use the parts of RAM at 0x4000 that are
 | `ela` | - | - | setup: variables, interrupt hooks, tables, generated code; ends at `el_1` |
 | `el_1`, `el_go` | - | - | waits for the first picture's time; the loop of pictures |
 | `el_end` | - | - | when the last picture is shown: copies `el_11` to `E_X`, which loads the code of `bubbles.asm` over this one |
-| `e_fr` | BC, HL on the stack | - | line 255: change of screens, music, then `e_other` |
+| `e_fr` | BC, HL on the stack | - | line 255: ROMs in, starts the music's lists; change of screens, builds the next lists, then `e_other` |
 | `e_out` | - | returns from the interrupt | SP from `G_ISP`, POP AF, EI, RET |
 | `e_text` | HL = time | all | writes every text record that is due |
 | `e_other` | `E_NEW`, `S_SCR` | all | lines 208-215 for the picture now shown; returns early when nothing is or was there |

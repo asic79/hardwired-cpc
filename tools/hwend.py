@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The end credits (Amiga 30951-33936) -> build/end_*.bin, .inc for src/hw/end.asm: 17 pages of text, 16 of them with a small picture; THE END; HARDWIRED;
-then, where the original stays black, THE END in the title's letters (final()), as long as the music plays.
+then, where the original stays black, THE END in the title's letters (final()); after 12 seconds the music fades and the machine halts.
 A page of 16K holds a picture (rows 0 - 13, from the screen's line 16 on, mode 0) and a text (78 lines without the gaps, rows 15 - 24, mode 1); two pages in turns,
 a third one stays black.  In the text's part of the screen every line gets its own address and soft scroll (as src/hw/twist.asm): so a text comes apart and the
 next one together: way(): 20 frames in which every line goes aside and up or down, and changes from the old text to the new one at its own time.
@@ -25,6 +25,7 @@ OFF = 33433 - 4303                                       # the last page goes
 # THE END's first step (it is there, white, 2 frames before), its going; HARDWIRED's (2 as well); its going
 T_END, T_ENDO, T_HW, T_HWO = (v - 4303 for v in (33475, 33675, 33691, 33892)); BLACK = 33936 - 4303
 T_LAST, SLOW = BLACK + 50, 4                              # ours: THE END in the title's letters comes on the black, a level in so many frames, and stays
+T_FADE = T_LAST + 15 * SLOW + 600                         # 12 s of it, then the music fades (16 levels of 8 frames) and the machine halts
 FIRST = 30969 - 4303                                     # the first text comes
 TOP, LINES = 136, 112                                    # the lines with their own address
 STEPS = 20
@@ -157,7 +158,7 @@ def main():
     x, v, n = chance(); fix = bytes.fromhex(hw["fix"])
     t += "e_hpal:\n" + db(b"".join(map(word, hw_pal()))) + "e_fix:\n" + db(fix) + "e_ink:\n" + db(b"".join(map(word, d["inks"]))) + "e_rnd:\n" + db(bytes(a & 255 for a in x)) + db(bytes(a & 255 for a in v)) + db(bytes(n))
     (B / "end_t.inc").write_text(t)
-    eq = dict(END_ORG=ORG, END_T0=G.END + 2, END_D=ORG + CODE, END_N=len(d["pages"]) - 1, END_P1=FIRST, END_OFF=OFF, END_T1=T_END, END_T2=T_ENDO, END_T3=T_HW, END_T4=T_HWO, END_TPG=at["text"][0], END_TAT=at["text"][1], END_HPG=hw["page"], END_HAT=hw["at"], END_HN=hw["lists"], E_PAT=PAT, E_GLY=GLY, E_CEL=CEL, E_WAY=WAY,
+    eq = dict(END_ORG=ORG, END_T0=G.END + 2, END_D=ORG + CODE, END_N=len(d["pages"]) - 1, END_P1=FIRST, END_OFF=OFF, END_T1=T_END, END_T2=T_ENDO, END_T3=T_HW, END_T4=T_HWO, END_TF=T_FADE, END_TPG=at["text"][0], END_TAT=at["text"][1], END_HPG=hw["page"], END_HAT=hw["at"], END_HN=hw["lists"], E_PAT=PAT, E_GLY=GLY, E_CEL=CEL, E_WAY=WAY,
               E_SLOW=SLOW, E_TOP=TOP, E_LIN=LINES, E_STP=STEPS)
     (B / "end_n.inc").write_text("".join(f"{k:12} equ   {v}\n" for k, v in eq.items()))
     print(f"  the end: {len(blobs)} pieces, {sum(map(len, blobs.values()))} bytes (texts {len(blobs['text'])}); left {[(p, b - a) for p, a, b in room if b - a > 200]}")

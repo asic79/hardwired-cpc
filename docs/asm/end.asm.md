@@ -26,7 +26,7 @@ Seventeen texts, sixteen of them with a picture above. Each text comes apart lin
 |---|---|
 | start | RAM part to `E_RAM`, variables cleared, texts unpacked into bank 7, `e_ways`; the logo is still on the screen |
 | `eg_0` | wait for `END_T0` (all black), take over the interrupt |
-| `eg_13` | black page, first text, table 0 |
+| then | black page, first text, table 0 |
 | `eg_3` | the first text's inks come, 15 frames |
 | `eg_4` | for each of `END_N` pages: clear, text, picture, then 33 frames (`E_K` 0-32): 0-14 the old picture goes, from 15 on the split shows the new page and its picture comes; tables for steps 1-20 in frames 1-20, the resting state in frame 21 |
 | `eg_10` | the last page fades, 15 frames |
@@ -34,14 +34,14 @@ Seventeen texts, sixteen of them with a picture above. Each text comes apart lin
 | `eg_11` | HARDWIRED: the intro's own lists of runs, from bank 6, into the hidden page; `e_fix` corrects it |
 | `eg_12` | THE END goes, 14 frames; then the white flash, 45 frames down from white, from `END_T4` on 45 frames to black |
 | `eg_15` | the last picture, mode 1: 15 levels, `E_SLOW` frames each |
-| `e_end` | endless `halt`; the interrupt keeps the music going |
+| `e_end` | THE END stays; the music goes on for 12 seconds (until `END_TF`), fades in 16 levels of 8 frames, and the machine halts (`ed_off`) with the picture on |
 
 ## Memory
 
 | Address | What |
 |---|---|
 | 0xC000, 0x0000 | the two pages (written through the ROMs, never read back) |
-| 0x4000 | the black page; only its first 6 rows are cleared, more is never seen |
+| 0x4000 | the black page; only its first 6 rows are ever seen |
 | bank 6 | a picture as it is unpacked; HARDWIRED's lists |
 | bank 7: `E_PAT` 0x4000 | the letters' pattern, 78 lines of 64 bytes |
 | bank 7: `E_GLY` 0x5380 | the letters' masks, 26 bytes each |
@@ -70,6 +70,7 @@ Variables:
 | `E_R` | the same five as they are on |
 | `E_C0`, `E_CT` | inks 0-3 of the picture; the text's three |
 | `E_MD` | the pictures' mode: 0, at the end 1 |
+| `E_NUL` | 32 zeros: the inks of "no picture" |
 
 ## Data formats
 
@@ -96,6 +97,8 @@ Variables:
 | `e_flip` | `E_H` | AF, C | The hidden page becomes `E_NEW`, the other one the hidden |
 | `e_show` | what waits is complete | AF, HL | Sets `E_GO`, waits until the frame is taken, `E_NXT` + 1 |
 | `e_clr` | H page | AF, B, HL | Clears 16 KB |
+| `ed_v` | HL a sound list, C 0-17, D | AF, E, HL; D | Takes C off every volume of channels A and C in the list; D = the last one as it was |
+| `ed_w` | HL, A volume, B register, C | A; HL - 2 | Writes the word before HL: that register = A - C |
 | `e_unp` | A page, DE address, C bank | all | Unpacks a whole piece to 0x4000 of the bank with ship.asm's `s_dec` |
 | `e_next` | `E_PP` | BC, DE, HL | Reads the next entry of `e_pgs` into `E_NXT`, `E_Q`, `E_I` |
 | `e_get` | `E_Q`, `E_I` | all | Unpacks that picture and copies it, column by column, into the hidden page; `E_PN` = its inks |
@@ -154,6 +157,10 @@ ev_1:   ld    b,3
 | `dec h` twice / `inc l` | 3 | back to page 0, next line |
 | 14 `nop`, `dec c`, `jp nz` | 18 | fill up |
 | together | 64 | one line |
+
+## The fade
+
+When the main program wakes up after the frame's interrupt, the lists for the next frame are complete, and it has the rest of the frame to change them. It takes a level C from every volume: the 312 of the drums, and those of channels A and C where the lists set one. A steady note's volume is not in the lists again, for up to 69 frames. So the last volumes of A and C are kept (IXL, IXH), and the last two words of the drum list are replaced by a write of each. After 8 frames of silence the DMA is switched off, then `di` and `halt`. Nothing on this screen needs an interrupt.
 
 ## Interrupts and timing
 

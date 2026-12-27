@@ -86,6 +86,13 @@ ef_s:   ld    sp,G_ISTK
         exx
         ex    af,af'
         push  af
+        xor   a                   ; the kernel's world: both ROMs (mus_go is in one), no bank (ef_0)
+        ld    (B_ROM),a
+        ld    a,GA_ROMS
+        ld    (B_MODE),a
+        ld    bc,GA_PORT
+        out   (c),a
+        call  mus_go              ; first of all: at the same line in every frame
         ld    hl,(G_T)
         inc   hl
         ld    (G_T),hl
@@ -100,15 +107,8 @@ ef_s:   ld    sp,G_ISTK
         ld    (ASIC_SSA),a
         xor   a
         ld    (S_RDY),a
-ef_0:   xor   a                   ; the kernel's world: both ROMs, no bank
-        ld    (B_ROM),a
-        ld    a,GA_ROMS
-        ld    (B_MODE),a
-        ld    bc,GA_PORT
-        out   (c),a
-        call  bank_out
+ef_0:   call  bank_out
         ei
-        call  mus_go
         call  mus_build
         call  up_step
         call  next_f
