@@ -85,8 +85,8 @@ GX4000 has no keyboard: pad 1 is row 9, pad 2 row 6 (bit 0 up, 1 down,
 
 ## Emulators
 
-- **konCePCja, upstream master since 6.10.0** (`tools/build_konCePCja.sh`):
-  the reference - every fact above holds on it.  Unpatched 6.6.0 differs:
+- **konCePCja, the fork asic79/konCePCja** (`tools/build_konCePCja.sh`; upstream
+  since 6.10.0 has most of its fixes): the reference - every fact above holds on it.  Unpatched 6.6.0 differs:
   the split one line early, the soft-scroll strip ink 0, a palette write
   per character, a DMA pause one line long, the DMA moving the PSG
   selection.  Driven headless from Python: `tools/emuharness/kcrun.py`.

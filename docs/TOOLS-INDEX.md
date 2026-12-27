@@ -172,7 +172,7 @@ overview is `README.md`.
 | File | What it is |
 |---|---|
 | `tools/build_emutest.sh` | Assemble one hardware / emulator test cart from tools/emutests/ into build/<name>.cpr (one 16 KB page at 0x0000). |
-| `tools/build_konCePCja.sh` | Build the reference emulator: konCePCja (https://github.com/ikari-pl/konCePCja) from upstream master, 6.10.0 or later (the Plus fixes this project needs are in it). |
+| `tools/build_konCePCja.sh` | Build the reference emulator: konCePCja, from the fork https://github.com/asic79/konCePCja (master: upstream ikari-pl/konCePCja plus the Plus / GX4000 fixes and the sound mix that wait for review there; KNOWN-LIMITATI... |
 | `tools/build_mame.sh` | Build a headless-ish MAME with only the Amstrad driver, plus the static SDL2 it needs. |
 | `tools/build_sjasmplus.sh` | Build the assembler, sjasmplus 1.24.0 (https://github.com/z00m128/sjasmplus), from source into tools/sjasmplus. |
 | `tools/test_hw.sh` | Every check of build/hardwired.xpr in one run, two emulators at a time (emuharness/slots.py), ~8-15 min: one konCePCja goes through the whole intro - lost frames, the pictures frame by frame, the sound-DMA lists; besi... |

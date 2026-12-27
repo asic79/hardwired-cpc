@@ -1,0 +1,52 @@
+diff --git a/src/kon_cpc_ja.cpp b/src/kon_cpc_ja.cpp
+index a8ce75a..8726a93 100644
+--- a/src/kon_cpc_ja.cpp
++++ b/src/kon_cpc_ja.cpp
+@@ -5530,6 +5530,29 @@ void publish_frame_stats() {
+ // Frame runner only: the last frame was not converted for the window.
+ bool g_frame_unblitted = false;
+ 
++// Lossless capture: every frame (RGB24) / its samples to the file or pipe the
++// environment names, from power-on, KC_RAW_FRAMES of them. Writes block, so
++// the reader sets the pace and no frame is lost.
++void raw_out(const char* name, const void* data, size_t bytes, int which) {
++  static FILE* f[2] = {nullptr, nullptr};
++  static long n[2] = {0, 0};
++  static const char* const lim = getenv("KC_RAW_FRAMES");
++  static const long most = lim ? atol(lim) : 0;
++  if (n[which] >= most) return;
++  if (!f[which]) {
++    const char* path = getenv(name);
++    if (!path || !(f[which] = fopen(path, "wb"))) {
++      n[which] = most;
++      return;
++    }
++  }
++  if (bytes && fwrite(data, 1, bytes, f[which]) != bytes) {
++    fprintf(stderr, "raw_out: write failed at %ld\n", n[which]);
++    exit(9);
++  }
++  if (++n[which] == most) fclose(f[which]);
++}
++
+ // Run one whole frame of the pin-level board and return its exit condition.
+ // Keyboard comes from the published matrix (so autotype/IPC/session all work);
+ // audio uses the existing SDL push path. `hand_over` (may be null) gets the
+@@ -5571,6 +5594,8 @@ dword run_machine_frame(bool limit_now, void (*hand_over)()) {
+   // The recorders take every frame's samples here, before any of the audio
+   // device's gates (sound on, not paused, a device open, its queue not full):
+   // a recording is the machine's output, on a headless core too (beads-vtww).
++  raw_out("KC_RAW_AUDIO", frame_audio.data(),
++          frame_audio.size() * sizeof(int16_t), 1);
+   if (g_wav_recorder.is_recording() && !frame_audio.empty()) {
+     g_wav_recorder.write_samples(
+         reinterpret_cast<const uint8_t*>(frame_audio.data()),
+@@ -5756,6 +5781,8 @@ void frame_epilogue() {
+   // Every frame has one, frameskip or not.
+   static_assert(AviRecorder::kDefaultSourceWidth == subcycle::kFbWidth &&
+                 AviRecorder::kDefaultSourceHeight == subcycle::kFbHeight);
++  raw_out("KC_RAW_VIDEO", subcycle_bridge_framebuffer(),
++          static_cast<size_t>(subcycle::kFbWidth) * subcycle::kFbHeight * 3, 0);
+   if (g_avi_recorder.is_recording()) {
+     g_avi_recorder.capture_video_frame(subcycle_bridge_framebuffer());
+   }
